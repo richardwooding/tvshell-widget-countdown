@@ -1,25 +1,34 @@
 {
-  "id": "io.github.your-name.weather",
-  "name": "Weather",
+  "id": "io.github.richardwooding.countdown",
+  "name": "Countdown",
   "version": "0.1.0",
-  "description": "Current temperature from Open-Meteo (no API key needed).",
-  "author": "Your Name",
-  "homepage": "https://github.com/your-name/tvshell-widget-weather",
+  "description": "Days until a date you pick, or days since it has passed.",
+  "author": "Richard Wooding",
+  "homepage": "https://github.com/richardwooding/tvshell-widget-countdown",
   "entry": "dist/index.js",
-  "sizes": [{ "w": 6, "h": 3 }, { "w": 4, "h": 3 }],
+  "sizes": [{ "w": 6, "h": 3 }, { "w": 4, "h": 3 }, { "w": 8, "h": 4 }, { "w": 6, "h": 6 }],
   "interactive": false,
-  "minRefreshSeconds": 600,
-  "permissions": {
-    "hosts": ["api.open-meteo.com"]
-  },
+  "permissions": {},
   "settings": {
     "type": "object",
-    "required": ["latitude", "longitude"],
+    "required": ["target"],
     "properties": {
-      "place": { "type": "string", "title": "Place name", "default": "Cape Town" },
-      "latitude": { "type": "number", "title": "Latitude", "default": -33.92, "minimum": -90, "maximum": 90 },
-      "longitude": { "type": "number", "title": "Longitude", "default": 18.42, "minimum": -180, "maximum": 180 },
-      "units": { "type": "string", "title": "Units", "enum": ["celsius", "fahrenheit"], "default": "celsius" }
+      "title": { "type": "string", "title": "Title", "default": "New Year" },
+      "target": {
+        "type": "string",
+        "format": "date-time",
+        "title": "Date and time",
+        "description": "Local time. A date on its own means midnight.",
+        "default": "2027-01-01T00:00"
+      },
+      "mode": {
+        "type": "string",
+        "title": "Show",
+        "description": "days: days (plus hours when under 30 days). full: days, hours and minutes.",
+        "enum": ["days", "full"],
+        "default": "days"
+      },
+      "showDate": { "type": "boolean", "title": "Show the date", "default": true }
     }
   }
 }
